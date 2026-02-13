@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume — Anthropic Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    /* Anthropic Brand Palette (from anthropic.com) */
+    --sand:       #D97757;    /* terracotta accent */
+    --sand-light: #F0EEE6;    /* warm stone bg */
+    --cream:      #FDFCF9;    /* warm off-white page bg */
+    --charcoal:   #131314;    /* near-black primary text */
+    --slate:      #3D3D3A;    /* secondary text */
+    --mist:       #B0AEA5;    /* subtle divider / tertiary */
+    --white:      #FFFFFF;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E0D8D0;
+    color: var(--charcoal);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0.5in auto;
+    background: var(--cream);
+    padding: 0.65in 0.7in 0.6in;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  @media print {
+    body { background: none; }
+    .page { margin: 0; box-shadow: none; padding: 0.6in 0.65in; }
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 0.2in;
+    border-bottom: 2px solid var(--sand);
+    margin-bottom: 0.25in;
+  }
+  .header h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    font-size: 28pt;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    line-height: 1.1;
+  }
+  .header .subtitle {
+    font-size: 11pt;
+    font-weight: 400;
+    color: var(--sand);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .contact {
+    text-align: right;
+    font-size: 8.5pt;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+  .contact a {
+    color: var(--slate);
+    text-decoration: none;
+    border-bottom: 1px solid var(--sand-light);
+  }
+
+  /* ── Sections ── */
+  .section { margin-bottom: 0.22in; }
+  .section-title {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 0.1in;
+    padding-bottom: 3px;
+  }
+
+  /* ── Entry (job / education) ── */
+  .entry { margin-bottom: 0.16in; }
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+  .entry-title {
+    font-weight: 600;
+    font-size: 10.5pt;
+    color: var(--charcoal);
+  }
+  .entry-date {
+    font-size: 8.5pt;
+    color: var(--mist);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .entry-org {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    font-size: 9.5pt;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+  .entry ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .entry li {
+    font-size: 9pt;
+    color: var(--slate);
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 2px;
+    line-height: 1.5;
+  }
+  .entry li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sand-light);
+  }
+
+  /* ── Summary ── */
+  .summary {
+    font-size: 9.5pt;
+    color: var(--slate);
+    line-height: 1.65;
+    max-width: 6.2in;
+    margin-bottom: 0.05in;
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skill-tag {
+    font-size: 8pt;
+    font-weight: 500;
+    color: var(--charcoal);
+    background: var(--sand-light);
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Two-col layout for bottom sections ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3in;
+  }
+
+  /* ── Divider ── */
+  hr.subtle {
+    border: none;
+    border-top: 1px solid var(--sand-light);
+    margin: 0.06in 0 0.18in;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>Your Name</h1>
+      <div class="subtitle">Product Manager · AI Go-to-Market</div>
+    </div>
+    <div class="contact">
+      San Francisco, CA<br>
+      your.email@example.com<br>
+      <a href="#">linkedin.com/in/yourname</a>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <p class="summary">
+      Product leader with 7+ years driving go-to-market strategy for technical platforms, 
+      including 4 years in AI/ML. Deep understanding of enterprise and developer audiences, 
+      with a track record of launching products that grow adoption while navigating responsible 
+      deployment. Energized by Anthropic's mission to build AI that genuinely serves humanity.
+    </p>
+  </div>
+
+  <hr class="subtle">
+
+  <!-- KEY IMPACT -->
+  <div class="section">
+    <div class="section-title">Key Impact</div>
+    <div class="skills-grid" style="gap: 8px;">
+      <span class="skill-tag" style="font-size: 8.5pt; padding: 5px 12px;">$30M+ ARR launched</span>
+      <span class="skill-tag" style="font-size: 8.5pt; padding: 5px 12px;">3 major 0→1 products</span>
+      <span class="skill-tag" style="font-size: 8.5pt; padding: 5px 12px;">200K+ developer adoption</span>
+      <span class="skill-tag" style="font-size: 8.5pt; padding: 5px 12px;">Enterprise → self-serve motion</span>
+    </div>
+  </div>
+
+  <hr class="subtle">
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <div class="section-title">Experience</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Senior Product Manager, API Platform</span>
+        <span class="entry-date">2022 — Present</span>
+      </div>
+      <div class="entry-org">AI Platform Company, San Francisco</div>
+      <ul>
+        <li>Owned product strategy and GTM for developer API platform, growing from $5M to $30M ARR in 18 months</li>
+        <li>Launched tiered pricing and usage-based billing, increasing conversion from free to paid by 3.2×</li>
+        <li>Led cross-functional launches with engineering, policy, and comms — coordinating responsible disclosure alongside product releases</li>
+        <li>Built and managed feedback loops with 50+ enterprise design partners to shape roadmap</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Product Manager, Developer Tools</span>
+        <span class="entry-date">2019 — 2022</span>
+      </div>
+      <div class="entry-org">Cloud Infrastructure Co., Seattle</div>
+      <ul>
+        <li>Drove 0→1 launch of ML inference product, acquiring 200K+ developers in first year</li>
+        <li>Defined competitive positioning and sales enablement for enterprise GTM, contributing to 40% of new pipeline</li>
+        <li>Partnered with solutions architects to build reference architectures adopted by 3 Fortune 100 accounts</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Associate Product Manager</span>
+        <span class="entry-date">2017 — 2019</span>
+      </div>
+      <div class="entry-org">SaaS Startup, New York</div>
+      <ul>
+        <li>Owned onboarding funnel, improving activation rate from 18% to 34% through experimentation</li>
+        <li>Launched self-serve analytics dashboard that reduced support tickets by 25%</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="subtle">
+
+  <!-- EDUCATION + SKILLS side by side -->
+  <div class="two-col">
+    <div>
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">MBA</span>
+            <span class="entry-date">2017</span>
+          </div>
+          <div class="entry-org">Wharton School, UPenn</div>
+          <ul><li>Concentration: Technology & Innovation Management</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">B.A. Economics & Computer Science</span>
+            <span class="entry-date">2014</span>
+          </div>
+          <div class="entry-org">UC Berkeley</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">What Draws Me to Anthropic</div>
+        <div class="entry">
+          <ul>
+            <li>Believe commercial success and safety are complementary, not competing</li>
+            <li>Excited by the challenge of bringing frontier AI to market responsibly</li>
+            <li>Want to help shape how the world experiences trustworthy AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <div class="section-title">Domain Fluency</div>
+        <div class="skills-grid">
+          <span class="skill-tag">LLM APIs</span>
+          <span class="skill-tag">AI Safety & Policy</span>
+          <span class="skill-tag">Responsible Scaling</span>
+          <span class="skill-tag">Developer Platforms</span>
+          <span class="skill-tag">Cloud Infrastructure</span>
+          <span class="skill-tag">Usage-Based Billing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
